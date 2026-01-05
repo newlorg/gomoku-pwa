@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>五子棋（中国规则）</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#111111" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC",
+          "Microsoft YaHei", Arial;
+        margin: 0;
+        background: #0f0f10;
+        color: #f2f2f2;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .card {
+        background: #17171a;
+        border: 1px solid #2a2a2f;
+        border-radius: 16px;
+        padding: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .left {
+        flex: 0 0 auto;
+      }
+      .right {
+        flex: 1 1 320px;
+        min-width: 320px;
+      }
+      .title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .btn {
+        background: #24242a;
+        border: 1px solid #34343a;
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn.primary {
+        background: #2b6cff;
+        border-color: #2b6cff;
+      }
+      .muted {
+        color: #a9a9b5;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .kv {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .pill {
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: #202026;
+        border: 1px solid #2e2e36;
+        font-size: 13px;
+      }
+      canvas {
+        background: #c9a46a;
+        border-radius: 14px;
+        border: 1px solid #3a2c1c;
+        touch-action: manipulation;
+      }
+      .msg {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #101012;
+        border: 1px solid #2a2a2f;
+        line-height: 1.45;
+      }
+      .danger {
+        border-color: #ff4d4f;
+      }
+      select {
+        background: #24242a;
+        border: 1px solid #34343a;
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 12px;
+      }
+      .small {
+        font-size: 12px;
+        color: #bdbdc8;
+        margin-top: 6px;
+      }
+      a {
+        color: #8ab4ff;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="row">
+        <div class="card left">
+          <div class="title">
+            <div>五子棋（中国规则）</div>
+            <button class="btn" id="installBtn" style="display: none">
+              安装到桌面
+            </button>
+          </div>
+          <canvas id="board" width="540" height="540"></canvas>
+          <div class="kv">
+            <button class="btn primary" id="newBtn">新开一局</button>
+            <button class="btn" id="undoBtn">悔棋</button>
+            <select id="modeSel">
+              <option value="beginner">入门模式（无禁手）</option>
+              <option value="standard" selected>
+                标准模式（中国规则/禁手）
+              </option>
+            </select>
+          </div>
+          <div class="small">
+            提示：黑棋需“正好五连”才赢；白棋≥五连即赢。标准模式黑棋有禁手（长连/双三/双四）。
+          </div>
+          <div id="msg" class="msg"></div>
+        </div>
+
+        <div class="card right">
+          <div class="title">规则说明 & 粘性雏形</div>
+          <div class="muted">
+            <div style="margin-bottom: 10px">
+              这是一个可直接装到安卓桌面的 PWA
+              版本。后续要增强用户粘性，你可以加：段位、每日任务、复盘点评、棋谱分享。
+            </div>
+            <div><b>当前已实现：</b></div>
+            <ul>
+              <li>中国规则（禁手）判定（工程可用版）</li>
+              <li>模式切换：入门 / 标准</li>
+              <li>悔棋、状态提示、高亮最后一手</li>
+            </ul>
+            <div style="margin-top: 10px">
+              <b>下一步加粘性建议（最值）：</b>
+              <ul>
+                <li>每局结束给一句话复盘：关键失误/关键防守点</li>
+                <li>成就：诱导对方禁手、连续防住冲四等</li>
+                <li>段位：只在标准模式计分</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
